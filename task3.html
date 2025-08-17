@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎮 Game Quiz & Jokes App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 1rem;
+      background-color: #111;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+      padding: 1rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #ffdd57;
+    }
+
+    .quiz-box, .joke-box {
+      background-color: #fff;
+      color: #333;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .quiz-box button, .carousel-controls button, .joke-box button {
+      background-color: #007bff;
+      color: white;
+      padding: 0.5rem 1rem;
+      margin: 0.3rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .quiz-box button:hover, .carousel-controls button:hover, .joke-box button:hover {
+      background-color: #0056b3;
+    }
+
+    .carousel img {
+      width: 100%;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    .carousel-controls {
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎮 Game Quiz & LOL Corner</h1>
+    <p>Test your game knowledge and have a laugh!</p>
+  </header>
+
+  <div class="container">
+    
+    <!-- QUIZ SECTION -->
+    <section>
+      <h2>🎯 Game Quiz</h2>
+      <div class="quiz-box" id="quizBox">
+        <p id="question">Loading...</p>
+        <div id="options"></div>
+        <p id="quizResult"></p>
+      </div>
+    </section>
+
+ 
+
+    <!-- JOKE SECTION -->
+    <section>
+      <h2>😂 Game Jokes</h2>
+      <div class="joke-box" id="jokeBox">
+        <p id="jokeText">Click the button to get a joke!</p>
+        <button onclick="nextJoke()">Tell Me a Joke!</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // GAME QUIZ LOGIC
+    const quizQuestions = [
+      {
+        q: "What game features characters like Mario, Luigi, and Bowser?",
+        options: ["Minecraft", "Super Mario", "Zelda", "Pac-Man"],
+        answer: "Super Mario"
+      },
+      {
+        q: "In which game do players build and survive using blocks?",
+        options: ["Roblox", "Terraria", "Minecraft", "Fortnite"],
+        answer: "Minecraft"
+      },
+      {
+        q: "What game has a Battle Royale mode and dances like 'floss'?",
+        options: ["PUBG", "Call of Duty", "Overwatch", "Fortnite"],
+        answer: "Fortnite"
+      }
+    ];
+    let currentQuiz = 0;
+
+    function loadQuiz() {
+      const q = quizQuestions[currentQuiz];
+      document.getElementById('question').textContent = q.q;
+      const options = document.getElementById('options');
+      options.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.getElementById('quizResult').textContent =
+            opt === q.answer ? "✅ Correct!" : "❌ Try Again!";
+          setTimeout(() => {
+            currentQuiz = (currentQuiz + 1) % quizQuestions.length;
+            document.getElementById('quizResult').textContent = "";
+            loadQuiz();
+          }, 1200);
+        };
+        options.appendChild(btn);
+      });
+    }
+
+    // IMAGE CAROUSEL LOGIC
+    let currentImage = 0;
+    const images = document.querySelectorAll("#carousel img");
+
+    function showImage(index) {
+      images.forEach(img => img.classList.remove("active"));
+      images[index].classList.add("active");
+    }
+
+    function nextImage() {
+      currentImage = (currentImage + 1) % images.length;
+      showImage(currentImage);
+    }
+
+    function prevImage() {
+      currentImage = (currentImage - 1 + images.length) % images.length;
+      showImage(currentImage);
+    }
+
+    // JOKES SECTION
+    const jokes = [
+      "Why don’t gamers use the elevator? Because they prefer to level up!",
+      "Why did Mario break up with Princess Peach? Because she found someone Beta!",
+      "Why don’t Fortnite players go outside? Because the storm’s coming!",
+      "What do you call a gaming console that sings? A Nintendo Wii-kly Idol!",
+      "Why did the Minecraft player get kicked out of school? He kept digging into class!"
+    ];
+    let jokeIndex = 0;
+
+    function nextJoke() {
+      document.getElementById("jokeText").textContent = jokes[jokeIndex];
+      jokeIndex = (jokeIndex + 1) % jokes.length;
+    }
+
+    // INITIAL LOAD
+    loadQuiz();
+  </script>
+</body>
+</html>
